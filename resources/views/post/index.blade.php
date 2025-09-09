@@ -2,9 +2,10 @@
 
 @section('content')
     <div class="container-lg">
-
-        @include('post.index.latest_posts')
-        @include('post.index.liked_posts')
-
+        @if (View::exists($activeLayout))
+            @include($activeLayout)
+        @else
+            @include('post.index.latest_posts_1')
+        @endif
     </div>
 @endsection

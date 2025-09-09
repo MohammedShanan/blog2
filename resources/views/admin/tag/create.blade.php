@@ -7,7 +7,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Добавление тэга</h1>
+                        <h1 class="m-0">Add Tag</h1>
                     </div><!-- /.col -->
                 </div><!-- /.row -->
             </div><!-- /.container-fluid -->
@@ -23,15 +23,15 @@
                             @csrf
                             <div class="card-body pl-0">
                                 <div class="form-group">
-                                    <label>Название тэга</label>
+                                    <label>Tag name</label>
                                     <input type="text" class="form-control" name="title"
-                                           placeholder="Название тэга">
+                                           placeholder="Tag name">
                                     @error('title')
-                                    <div class="text-danger">Это поле необходимо заполнить</div>
+                                    <div class="text-danger">This field is required</div>
                                     @enderror
                                 </div>
                             </div>
-                            <input type="submit" class="btn btn-primary" value="Добавить">
+                            <input type="submit" class="btn btn-primary" value="Add">
                         </form>
                     </div>
                 </row>

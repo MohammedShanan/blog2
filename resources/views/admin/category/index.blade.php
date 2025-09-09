@@ -19,7 +19,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-1 mb-3">
-                        <a href="{{ route('admin.category.create') }}" class="btn btn-primary">Добавить</a>
+                        <a href="{{ route('admin.category.create') }}" class="btn btn-primary">Add</a>
                     </div>
                 </div>
                 <!-- /.row -->
@@ -32,10 +32,10 @@
                                     <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>Название</th>
-                                        <th>Просмотр</th>
-                                        <th>Обновление</th>
-                                        <th>Удаление</th>
+                                        <th>Name</th>
+                                        <th>View</th>
+                                        <th>Edit</th>
+                                        <th>Delete</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -70,7 +70,4 @@
             </div>
         </section>
     </div>
-
-
-
 @endsection

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\Layout\LayoutController;
 use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [PostController::class, 'showHomepage'])->name('main.index');
+Route::get('/posts/load-more', [PostController::class, 'loadMore'])->name('posts.loadMore');
 
 Auth::routes(['verify' => false]);
 
@@ -52,7 +54,6 @@ Route::prefix('post')->namespace('')->group(function () {
 
 Route::prefix('personal')->namespace('')->middleware(['auth'])->group(function () {
     Route::get('/', 'App\Http\Controllers\Personal\Main\IndexController')->name('personal.main.index');
-
 
     Route::prefix('liked')->group(function () {
         Route::get('/', 'App\Http\Controllers\Personal\Liked\IndexController')->name('personal.liked.index');
@@ -107,3 +108,15 @@ Route::prefix('admin')->namespace('App\Http\Controllers\Admin')->middleware(['au
         Route::delete('/{user}', 'DeleteController')->name('admin.user.delete');
     });
 });
+
+Route::prefix('admin/layout')
+    ->middleware(['auth', 'admin'])
+    ->group(function () {
+        Route::get('/', [LayoutController::class, 'index'])->name('admin.layout.index');
+        Route::get('/{layout}', [LayoutController::class, 'show'])->name('admin.layout.show');
+        Route::get('/create', [LayoutController::class, 'create'])->name('admin.layout.create');
+        Route::post('/', [LayoutController::class, 'store'])->name('admin.layout.store');
+        Route::get('/{layout}/edit', [LayoutController::class, 'edit'])->name('admin.layout.edit');
+        Route::patch('/{layout}', [LayoutController::class, 'update'])->name('admin.layout.update');
+        Route::delete('/{layout}', [LayoutController::class, 'destroy'])->name('admin.layout.destroy');
+    });

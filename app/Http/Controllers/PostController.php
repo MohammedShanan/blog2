@@ -1,8 +1,8 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Layout;
 use App\Models\Post;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\Factory as ViewFactory;
@@ -13,17 +13,27 @@ class PostController extends Controller
 {
     public function showHomepage(ViewFactory $view_factory): View
     {
-        /** @phpstan-ignore-next-line */
         $latest_post = Post::paginate(6);
-        /** @phpstan-ignore-next-line */
-        $liked_posts = Post::withCount('likedUsers')->orderBy('liked_users_count', 'desc')->get()->take(3);
 
-        // todo Show recent categories with their latest posts
+        $activeLayout = Layout::where('is_active', true)->first();
+
+        $view = $activeLayout
+            ? 'post.index.' . $activeLayout->view_key
+            : 'post.index.latest_posts_1';
 
         return $view_factory->make('post.index', [
-            'posts'      => $latest_post,
-            'likedPosts' => $liked_posts,
+            'posts'        => $latest_post,
+            'activeLayout' => $view,
         ]);
+    }
+
+    public function loadMore(Request $request)
+    {
+        $perPage = 9;
+
+        $posts = Post::latest()->paginate($perPage);
+
+        return $posts;
     }
 
     public function show(Post $post, Request $request, ViewFactory $view_factory)

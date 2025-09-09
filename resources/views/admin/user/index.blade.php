@@ -19,7 +19,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-1 mb-3">
-                        <a href="{{ route('admin.user.create') }}" class="btn btn-primary">Добавить</a>
+                        <a href="{{ route('admin.user.create') }}" class="btn btn-primary">Add User</a>
                     </div>
                 </div>
                 <!-- /.row -->
@@ -32,10 +32,10 @@
                                     <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>Имя</th>
-                                        <th>Просмотр</th>
-                                        <th>Обновление</th>
-                                        <th>Удаление</th>
+                                        <th>Name</th>
+                                        <th>View</th>
+                                        <th>Edit</th>
+                                        <th>Delete</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -46,8 +46,7 @@
                                             <td><a href="{{ route('admin.user.show', $user->id) }}"><i class="far fa-eye"></i></a></td>
                                             <td><a href="{{ route('admin.user.edit', $user->id) }}" class="text-success"><i class="fas fa-edit"></i></a></td>
                                             <td>
-                                                <form action="{{ route('admin.user.delete', $user->id)}}"
-                                                      method="post">
+                                                <form action="{{ route('admin.user.delete', $user->id)}}" method="post">
                                                     @csrf
                                                     @method('delete')
                                                     <button type="submit" class="border-0 bg-transparent">
@@ -70,7 +69,4 @@
             </div>
         </section>
     </div>
-
-
-
 @endsection
